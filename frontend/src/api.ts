@@ -105,6 +105,77 @@ function mapFdr(raw: ApiFdr): FdrRecord {
 }
 
 export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (typeof window !== "undefined" && window.location.hostname.endsWith(".github.io")) {
+    const method = (init.method || "GET").toUpperCase();
+    if (path === "/api/auth/login" && method === "POST") {
+      const body = JSON.parse(String(init.body || "{}")) as { email?: string; role?: Role };
+      const role: Role = body.role || "institution";
+      return {
+        access_token: "github-pages-demo-session",
+        user: {
+          id: role === "admin" ? 1 : role === "officer" ? 2 : 3,
+          full_name: role === "admin" ? "Demo Administrator" : role === "officer" ? "Demo Officer" : "PSIT Kanpur",
+          email: body.email || `${role}@sanchay.demo`,
+          role,
+          institution_id: role === "institution" ? 1 : null,
+          institution_name: role === "institution" ? "PSIT Kanpur" : null,
+          is_senior: false,
+        },
+      } as T;
+    }
+    if (path === "/api/auth/signup" && method === "POST") {
+      const body = JSON.parse(String(init.body || "{}")) as { full_name?: string; email?: string; institution_name?: string };
+      return {
+        access_token: "github-pages-demo-session",
+        user: {
+          id: 3,
+          full_name: body.full_name || "Demo Institution",
+          email: body.email || "institution@sanchay.demo",
+          role: "institution",
+          institution_id: 1,
+          institution_name: body.institution_name || "Demo Institution",
+          is_senior: false,
+        },
+      } as T;
+    }
+    if (path === "/api/dashboard") {
+      return {
+        summary: { total_fdrs: 6, total_value: 12500000, active: 3, expiring: 1, pending_verification: 2 },
+        by_status: { Active: 3, Expiring: 1, Submitted: 2 },
+        recent_fdrs: [],
+        monthly_submissions: [
+          { month: "Aug", submitted: 2, verified: 1 },
+          { month: "Sep", submitted: 3, verified: 2 },
+          { month: "Oct", submitted: 1, verified: 1 },
+        ],
+      } as T;
+    }
+    if (path === "/api/notifications") return [] as T;
+    if (path === "/api/reports/fdrs") {
+      return {
+        summary: { total_fdrs: 6, total_value: 12500000, active: 3, matured: 1, released: 1 },
+        by_status: [
+          { status: "Active", count: 3 },
+          { status: "Expiring", count: 1 },
+          { status: "Submitted", count: 2 },
+        ],
+        monthly: [
+          { month: "Aug", submitted: 2, verified: 1 },
+          { month: "Sep", submitted: 3, verified: 2 },
+          { month: "Oct", submitted: 1, verified: 1 },
+        ],
+      } as T;
+    }
+    if (path === "/api/admin/overview") {
+      return { users: 6, institutions: 3, departments: 3, total_fdrs: 6, pending_verification: 2, service_status: "Demo mode" } as T;
+    }
+    if (path === "/api/admin/users") return [] as T;
+    if (path === "/api/clock") return { frozen_at: null, now: new Date().toISOString() } as T;
+    if (path === "/api/audit/verify") return { valid: true, checked_events: 12 } as T;
+    if (path.startsWith("/api/fdrs")) return (path === "/api/fdrs" ? [] : {}) as T;
+    if (path.startsWith("/api/users/me")) return { id: 3, full_name: "Demo Institution", email: "institution@sanchay.demo", role: "institution", institution_id: 1, institution_name: "PSIT Kanpur" } as T;
+  }
+
   const headers = new Headers(init.headers);
   if (!(init.body instanceof FormData) && init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
