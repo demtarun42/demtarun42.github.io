@@ -1,0 +1,11 @@
+{
+  "name": "sanchay-academic-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,blue \"python -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000\" \"npm --prefix frontend run dev -- --host 127.0.0.1\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

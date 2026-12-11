@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanchay | FDR Register</title>
+  <style>
+    :root {
+      --green: #287c56;
+      --green-dark: #1e6142;
+      --ink: #202720;
+      --muted: #758075;
+      --line: #e6ebe4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f7f8f6;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(390px, .92fr) minmax(500px, 1.08fr);
+    }
+    .auth-showcase {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      padding: 32px 48px;
+      background: #244934;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-brand, .auth-mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      z-index: 3;
+    }
+    .brand-seal {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #f1c75d;
+      border-radius: 50%;
+      color: #244934;
+      background: #fff;
+      position: relative;
+      flex: none;
+      font: 700 25px Georgia, serif;
+      box-shadow: 0 0 0 5px rgba(255,255,255,.08);
+    }
+    .brand-seal:before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid #c8d8ca;
+      border-radius: 50%;
+    }
+    .brand-seal span { position: relative; z-index: 1; }
+    .auth-brand strong, .auth-mobile-brand strong {
+      display: block;
+      color: #f5f8f4;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: 2.2px;
+    }
+    .auth-brand small, .auth-mobile-brand small {
+      display: block;
+      margin-top: 5px;
+      color: #b4c7b5;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+    .auth-showcase-copy {
+      position: relative;
+      z-index: 2;
+      margin: 13vh 0 0 7%;
+      max-width: 425px;
+    }
+    .eyebrow {
+      color: #68866d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+    }
+    .auth-showcase-copy .eyebrow { color: #a9c5ac; }
+    .auth-showcase-copy h1 {
+      margin: 17px 0;
+      font: 700 clamp(42px, 4.1vw, 58px)/1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -2px;
+    }
+    .auth-showcase-copy h1 em {
+      color: #d7e5cd;
+      font-weight: 400;
+    }
+    .auth-showcase-copy > p {
+      max-width: 370px;
+      margin: 0;
+      color: #cad9cc;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .showcase-stat {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 36px;
+    }
+    .showcase-line { width: 29px; height: 1px; background: #a2c2a5; }
+    .showcase-stat b, .showcase-stat small { display: block; }
+    .showcase-stat b { color: #eaf2e9; font-size: 12px; }
+    .showcase-stat small {
+      margin-top: 4px;
+      color: #b2c5b4;
+      font-size: 10px;
+    }
+    .auth-visual {
+      position: absolute;
+      right: -22px;
+      bottom: 70px;
+      width: 320px;
+      height: 320px;
+      opacity: .8;
+    }
+    .visual-ring {
+      position: absolute;
+      border: 1px solid #90ab9145;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ring-one { width: 270px; height: 270px; }
+    .ring-two {
+      width: 205px;
+      height: 205px;
+      border-style: dashed;
+    }
+    .visual-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 105px;
+      height: 105px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #b7cfb456;
+      border-radius: 50%;
+      color: #c5dbb9;
+      font: 58px Georgia, serif;
+    }
+    .visual-spark { position: absolute; color: #bfd6b5; font-size: 19px; }
+    .spark-one { left: 60px; top: 65px; }
+    .spark-two { right: 51px; bottom: 65px; }
+    .visual-node {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d1dfc2;
+    }
+    .node-one { top: 28px; right: 106px; }
+    .node-two { left: 35px; bottom: 106px; }
+    .visual-caption {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #a2b9a2;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+    .auth-showcase-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      color: #afc2b1;
+      font-size: 9px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .auth-main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 60px 20px;
+    }
+    .auth-mobile-brand { display: none; }
+    .auth-form-wrap {
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+    }
+    .auth-welcome { margin-bottom: 24px; }
+    .auth-welcome h2 {
+      margin: 7px 0 5px;
+      font: 700 26px/1.3 Georgia, "Times New Roman", serif;
+      letter-spacing: -.7px;
+      color: #25332a;
+    }
+    .auth-welcome p {
+      margin: 0;
+      color: #899389;
+      font-size: 12px;
+    }
+    .role-label {
+      margin-bottom: 8px;
+      color: #5d6b5f;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 18px;
+      background: #edf0eb;
+      border-radius: 7px;
+    }
+    .role-tab {
+      height: 32px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #7d877d;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .role-tab.selected {
+      background: #fff;
+      color: #2e6c47;
+      box-shadow: 0 1px 3px rgba(22,38,22,.08);
+    }
+    .field-label {
+      display: block;
+      margin: 12px 0;
+      color: #566256;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .field-label input {
+      display: block;
+      width: 100%;
+      height: 42px;
+      padding: 11px 12px;
+      margin-top: 7px;
+      border: 1px solid #e2e8e1;
+      border-radius: 5px;
+      background: #fff;
+      color: #3f4b40;
+      outline: 0;
+      font-size: 12px;
+    }
+    .field-label input::placeholder { color: #aeb5ad; }
+    .field-label input:focus {
+      border-color: #83ae8e;
+      box-shadow: 0 0 0 3px rgba(220,235,221,.45);
+    }
+    .password-wrap { display: flex; align-items: center; position: relative; }
+    .password-wrap input { padding-right: 48px; }
+    .password-wrap button {
+      position: absolute;
+      right: 10px;
+      border: 0;
+      background: transparent;
+      color: #63846b;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .auth-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 9px 0 14px;
+      color: #818c82;
+      font-size: 11px;
+    }
+    .auth-options label { display: flex; align-items: center; gap: 6px; }
+    .auth-options input { accent-color: #338153; }
+    .link-button {
+      border: 0;
+      background: transparent;
+      color: #45825a;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .auth-submit {
+      width: 100%;
+      height: 44px;
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .auth-submit:hover { background: var(--green-dark); }
+    .auth-switch {
+      margin-top: 17px;
+      text-align: center;
+      color: #838d83;
+      font-size: 11px;
+    }
+    .auth-switch button {
+      margin-left: 4px;
+      border: 0;
+      background: transparent;
+      color: #3f8056;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .auth-footer {
+      color: #a0a7a0;
+      font-size: 9px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .notice {
+      display: none;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #fff4f1;
+      border: 1px solid #f1ddd7;
+      color: #9c4a3e;
+      font-size: 11px;
+    }
+    .signup-only { display: none !important; }
+    .signup-mode .signup-only { display: block !important; }
+    .signup-mode .password-strength { display: flex !important; }
+    .signup-mode .login-only { display: none; }
+    .password-strength {
+      display: flex;
+      justify-content: space-between;
+      margin-top: -7px;
+      color: #818c82;
+      font-size: 10px;
+    }
+    .password-strength b { color: #b56c35; }
+
+    @media (max-width: 900px) {
+      .auth-page { grid-template-columns: .8fr 1.2fr; }
+      .auth-showcase { padding-inline: 32px; }
+      .auth-showcase-copy { margin-left: 0; }
+      .auth-main { padding-inline: 28px; }
+    }
+    @media (max-width: 650px) {
+      .auth-page { display: block; }
+      .auth-showcase { display: none; }
+      .auth-main { min-height: 100vh; padding: 18px 22px 16px; }
+      .auth-mobile-brand { display: flex; margin-bottom: 24px; }
+      .auth-mobile-brand strong { color: #234833; }
+      .auth-mobile-brand small { color: #829084; }
+      .auth-form-wrap { max-width: 400px; margin: 30px auto auto; }
+      .auth-welcome h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-showcase" aria-label="Sanchay introduction">
+      <div class="auth-brand">
+        <div class="brand-seal"><span>S</span></div>
+        <div><strong>SANCHAY</strong><small>FDR register</small></div>
+      </div>
+      <div class="auth-showcase-copy">
+        <div class="eyebrow">FIXED DEPOSIT REGISTER</div>
+        <h1>Every receipt,<br><em>in view.</em></h1>
+        <p>One workspace for institution-declared FDRs, simulated bank checks, maturity and release decisions.</p>
+        <div class="showcase-stat">
+          <span class="showcase-line"></span>
+          <div><b>Clear from submission to release.</b><small>Fictional demo data. No money is transferred.</small></div>
+        </div>
+      </div>
+      <div class="auth-visual" aria-hidden="true">
+        <div class="visual-ring ring-one"></div>
+        <div class="visual-ring ring-two"></div>
+        <div class="visual-center">S</div>
+        <span class="visual-spark spark-one">âœ³</span>
+        <span class="visual-spark spark-two">âœ³</span>
+        <span class="visual-node node-one"></span>
+        <span class="visual-node node-two"></span>
+        <div class="visual-caption">DECLARATION Â· REVIEW Â· MATURITY</div>
+      </div>
+      <div class="auth-showcase-footer">
+        <span>Academic prototype</span>
+        <span>Simulated bank verification</span>
+      </div>
+    </section>
+
+    <section class="auth-main" id="authMain">
+      <div class="auth-mobile-brand">
+        <div class="brand-seal"><span>S</span></div>
+        <div><strong>SANCHAY</strong><small>FDR register</small></div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-welcome">
+          <div class="eyebrow" id="welcomeEyebrow">SECURE ACCOUNT ACCESS</div>
+          <h2 id="welcomeTitle">Sign in to Sanchay</h2>
+          <p id="welcomeText">Continue to your FDR workspace.</p>
+        </div>
+
+        <div class="signup-only role-label">Account type Â· Institution user</div>
+        <div class="login-only">
+          <div class="role-label">Continue as</div>
+          <div class="role-tabs" role="tablist" aria-label="Choose your account role">
+            <button class="role-tab selected" type="button" role="tab" aria-selected="true">Institution</button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false">AICTE Officer</button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false">Administrator</button>
+          </div>
+        </div>
+
+        <form class="auth-form" id="authForm">
+          <div class="notice" id="notice" role="alert" style="display: none;">Invalid email or password</div>
+          <div class="signup-only">
+            <label class="field-label">Full name
+              <input name="name" autocomplete="name" placeholder="Your name">
+            </label>
+            <label class="field-label">Institution name
+              <input name="institution" autocomplete="organization" placeholder="Registered institution name">
+            </label>
+            <label class="field-label">AICTE institution ID
+              <input name="aicteId" placeholder="Institution ID">
+            </label>
+          </div>
+          <label class="field-label">Email address
+            <input name="email" type="email" required="" autocomplete="email" placeholder="you@example.edu">
+          </label>
+          <label class="field-label">Password
+            <span class="password-wrap">
+              <input id="password" name="password" type="password" required="" autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" id="showPassword">Show</button>
+            </span>
+          </label>
+          <div class="signup-only password-strength" id="strengthRow">
+            <span>Password strength</span><b id="strength">Too short</b>
+          </div>
+          <div class="signup-only">
+            <label class="field-label">Confirm password
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+            </label>
+          </div>
+          <div class="auth-options login-only">
+            <label><input type="checkbox" name="remember"> Remember me</label>
+            <button type="button" class="link-button" id="forgotButton">Forgot password?</button>
+          </div>
+          <button class="auth-submit" type="submit">
+            <span id="submitText">Sign in</span>
+            <span aria-hidden="true">â†’</span>
+          </button>
+        </form>
+        <div class="auth-switch">
+          <span id="switchPrompt">New to Sanchay?</span>
+          <button type="button" id="modeSwitch">Create an account</button>
+        </div>
+      </div>
+      <div class="auth-footer">Academic prototype by The Alpha Crew, PSIT Kanpur. Not an official AICTE system. Uses fictional data and simulated bank verification.</div>
+    </section>
+  </main>
+
+  <script>
+    const authMain = document.getElementById("authMain");
+    const modeSwitch = document.getElementById("modeSwitch");
+    const welcomeEyebrow = document.getElementById("welcomeEyebrow");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const welcomeText = document.getElementById("welcomeText");
+    const switchPrompt = document.getElementById("switchPrompt");
+    const submitText = document.getElementById("submitText");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const showPassword = document.getElementById("showPassword");
+    const notice = document.getElementById("notice");
+    let signupMode = false;
+
+    document.querySelectorAll(".role-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".role-tab").forEach((item) => {
+          item.classList.remove("selected");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("selected");
+        tab.setAttribute("aria-selected", "true");
+      });
+    });
+
+    modeSwitch.addEventListener("click", () => {
+      signupMode = !signupMode;
+      authMain.classList.toggle("signup-mode", signupMode);
+      notice.style.display = "none";
+      if (signupMode) {
+        welcomeEyebrow.textContent = "INSTITUTION REGISTRATION";
+        welcomeTitle.textContent = "Create your account";
+        welcomeText.textContent = "Institution users can self-register. Staff accounts are admin-created.";
+        switchPrompt.textContent = "Already have an account?";
+        modeSwitch.textContent = "Sign in";
+        submitText.textContent = "Create account";
+        password.setAttribute("autocomplete", "new-password");
+        password.placeholder = "At least 12 characters";
+      } else {
+        welcomeEyebrow.textContent = "SECURE ACCOUNT ACCESS";
+        welcomeTitle.textContent = "Sign in to Sanchay";
+        welcomeText.textContent = "Continue to your FDR workspace.";
+        switchPrompt.textContent = "New to Sanchay?";
+        modeSwitch.textContent = "Create an account";
+        submitText.textContent = "Sign in";
+        password.setAttribute("autocomplete", "current-password");
+        password.placeholder = "Enter your password";
+      }
+    });
+
+    showPassword.addEventListener("click", () => {
+      const nextType = password.type === "password" ? "text" : "password";
+      password.type = nextType;
+      if (confirmPassword) confirmPassword.type = nextType;
+      showPassword.textContent = nextType === "text" ? "Hide" : "Show";
+    });
+
+    password.addEventListener("input", () => {
+      if (!signupMode) return;
+      const value = password.value;
+      const strong = value.length >= 12 && /[A-Z]/.test(value) && /[a-z]/.test(value) && /\d/.test(value) && /[^A-Za-z0-9]/.test(value);
+      const strength = document.getElementById("strength");
+      if (strong) {
+        strength.textContent = "Strong";
+        strength.style.color = "#3b7349";
+      } else if (value.length >= 8) {
+        strength.textContent = "Add a number, symbol and mixed case";
+      } else {
+        strength.textContent = "Too short";
+        strength.style.color = "#b56c35";
+      }
+    });
+
+    document.getElementById("forgotButton").addEventListener("click", () => {
+      notice.textContent = "Password reset is simulated. No email has been sent.";
+      notice.style.display = "block";
+    });
+
+    document.getElementById("authForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.location.assign("http://127.0.0.1:5173" + (signupMode ? "/signup" : "/login"));
+    });
+  </script>
+
+
+</body></html>

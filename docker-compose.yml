@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sanchay
+      POSTGRES_USER: sanchay
+      POSTGRES_PASSWORD: local-dev-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - sanchay-postgres:/var/lib/postgresql/data
+    profiles: ["postgres"]
+
+volumes:
+  sanchay-postgres:
